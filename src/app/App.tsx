@@ -80,8 +80,8 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="section section-paper">
-      <div className="shell about-grid" data-reveal>
-        <div>
+      <div className="shell about-grid">
+        <div data-reveal>
           <Eyebrow label="About SAP Engineering Works" />
           <h2>From individual fittings to complete assemblies</h2>
           <p className="section-lead">We manufacture pipe fittings and flanges and build custom steel fabrications for industrial projects across India.</p>
@@ -91,7 +91,7 @@ function About() {
             ))}
           </ul>
         </div>
-        <figure className="about-photo">
+        <figure className="about-photo" data-reveal>
           <img src="/gallery/gallery-6.jpeg" alt="Team checking flange dimensions" loading="lazy" />
           <figcaption>Dimensional inspection</figcaption>
         </figure>
@@ -111,7 +111,7 @@ function Stats() {
   return (
     <dl className="stats shell" aria-label="SAP Engineering Works in numbers">
       {STATS.map(([value, label]) => (
-        <div key={label}>
+        <div key={label} data-reveal>
           <dt>{label}</dt>
           <dd>{value}</dd>
         </div>
@@ -147,12 +147,12 @@ const SERVICES = [
 function Services() {
   return (
     <section id="services" className="section section-paper">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <Eyebrow label="Our services" />
-        <h2>Engineering capabilities</h2>
+        <h2 data-reveal>Engineering capabilities</h2>
         <div className="service-grid">
           {SERVICES.map((service) => (
-            <article className="service-card" key={service.title}>
+            <article className="service-card" key={service.title} data-reveal>
               <div className="service-icon">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.desc}</p>
@@ -210,9 +210,9 @@ function Products() {
 
   return (
     <section id="products" className="section products-section">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <Eyebrow label="Product range" />
-        <h2>Flanges and industrial fittings</h2>
+        <h2 data-reveal>Flanges and industrial fittings</h2>
         <p className="section-lead">Explore our flange, buttweld and socketweld ranges.</p>
         <div className="filters" role="group" aria-label="Filter products">
           {PRODUCT_FILTERS.map((category) => (
@@ -222,7 +222,7 @@ function Products() {
           ))}
         </div>
         <p className="sr-only" role="status">{products.length} products shown</p>
-        <div className="product-grid">
+        <div className="product-grid" data-reveal>
           {products.map((product) => (
             <article className="product-card" key={product.name}>
               <div className={`product-image${product.category === "Socketweld" ? " product-diagram" : ""}`}>
@@ -241,7 +241,7 @@ function Products() {
         </div>
         <div className="downloads">
           {DOWNLOADS.map((file) => (
-            <a key={file.href} href={file.href} download>
+            <a key={file.href} href={file.href} download data-reveal>
               <FileText aria-hidden="true" />
               <span><strong>{file.title}</strong><small>{file.description}</small></span>
               <Download aria-hidden="true" />
@@ -277,7 +277,7 @@ function PhotoGallery({ photos, label, compact = false }: { photos: Photo[]; lab
     <Dialog.Root open={active !== null} onOpenChange={(open) => { if (!open) setActiveIndex(null); }}>
       <div className={`photo-grid${compact ? " photo-grid-compact" : ""}`}>
         {photos.map((photo, index) => (
-          <button key={photo.url} type="button" className="photo-tile" aria-haspopup="dialog"
+          <button key={photo.url} type="button" className="photo-tile" aria-haspopup="dialog" data-reveal
             onClick={(event) => {
               lastTrigger.current = event.currentTarget;
               setActiveIndex(index);
@@ -317,9 +317,9 @@ function PhotoGallery({ photos, label, compact = false }: { photos: Photo[]; lab
 function Gallery() {
   return (
     <section id="gallery" className="section gallery-section">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <Eyebrow label="Gallery" />
-        <h2>Inside our operations</h2>
+        <h2 data-reveal>Inside our operations</h2>
         <p className="section-lead">A closer look at installation, manufacturing and quality checks.</p>
         <PhotoGallery photos={GALLERY} label="Operations gallery" />
       </div>
@@ -354,16 +354,16 @@ const CERTIFICATIONS = [
 function Certifications() {
   return (
     <section id="certifications" className="section credentials-section">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <Eyebrow label="Certifications" />
-        <h2>Certifications and quality standards</h2>
+        <h2 data-reveal>Certifications and quality standards</h2>
         <p className="section-lead mb-10">
           Our manufacturing practices are built around controlled quality, reliable documentation and consistent delivery performance.
         </p>
 
         <div className="credentials-grid">
           {CERTIFICATIONS.map((item) => (
-            <article key={item.title} className="p-7 border border-[#0d1a2e]/10 bg-white shadow-sm flex flex-col">
+            <article key={item.title} data-reveal className="p-7 border border-[#0d1a2e]/10 bg-white shadow-sm flex flex-col">
               <div className="w-12 h-12 flex items-center justify-center rounded-md mb-5" style={{ background: "rgba(196,154,40,0.14)" }}>
                 <Award className="w-5 h-5 text-[#c49a28]" />
               </div>
@@ -413,16 +413,16 @@ const TESTIMONIALS = [
 function Testimonials() {
   return (
     <section id="testimonials" className="section section-paper">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <Eyebrow label="Testimonials & Reviews" />
-        <h2>What clients say about us</h2>
+        <h2 data-reveal>What clients say about us</h2>
         <p className="section-lead mb-10">
           Feedback from customers who rely on our engineering support, fabrication quality and delivery commitment.
         </p>
 
         <div className="grid md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((item) => (
-            <div key={item.name} className="client-quote p-7 border border-[#0d1a2e]/10 bg-[#f9f9f6]">
+            <div key={item.name} data-reveal className="client-quote p-7 border border-[#0d1a2e]/10 bg-[#f9f9f6]">
               <div className="flex items-center gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={`${item.name}-${index}`} className="w-4 h-4 fill-[#c49a28] text-[#c49a28]" />
@@ -499,11 +499,11 @@ function Contact() {
 
   return (
     <section id="contact" className="section contact-section">
-      <div className="shell" data-reveal>
+      <div className="shell">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left – info */}
           <div>
-            <h2>Let’s build your next project</h2>
+            <h2 data-reveal>Let’s build your next project</h2>
             <p className="section-lead mb-10">
               Reach out for quotes, custom engineering requirements or technical enquiries. Our team responds fast.
             </p>
@@ -570,7 +570,7 @@ function Contact() {
 
           {/* Right – form */}
           <div>
-            <div className="quote-panel p-6 md:p-10">
+            <div className="quote-panel p-6 md:p-10" data-reveal>
               <h3 className="text-[#0d1a2e] font-black text-2xl mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
                 Request a Free Quote
               </h3>
@@ -727,12 +727,20 @@ export default function App() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-revealed");
-        observer.unobserve(entry.target);
+      const siblingCounts = new Map<HTMLElement, number>();
+
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting || !(target instanceof HTMLElement) || !target.parentElement) return;
+
+        // Stagger items entering together, so rows cascade without delaying items on later scrolls.
+        const group = target.parentElement;
+        const position = siblingCounts.get(group) ?? 0;
+        siblingCounts.set(group, position + 1);
+        target.style.setProperty("--reveal-delay", `${Math.min(position, 3) * 65}ms`);
+        target.classList.add("is-revealed");
+        observer.unobserve(target);
       });
-    });
+    }, { rootMargin: "0px 0px 12px 0px" });
     document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);
