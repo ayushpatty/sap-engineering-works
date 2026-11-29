@@ -69,7 +69,7 @@ footer .brand { color: white; }
 .hero-copy { max-width: 660px; animation: arrive 520ms ease-out both; }
 .eyebrow { margin: 0 0 16px; color: var(--gold-ink); text-transform: uppercase; font-size: 13px; letter-spacing: .14em; font-weight: 700; }
 .hero .eyebrow, .gallery-section .eyebrow { color: var(--gold); }
-.hero h1 { margin: 0; font-size: clamp(55px, 7vw, 108px); font-weight: 700; line-height: .91; letter-spacing: -.043em; }
+.hero h1 { margin: 0; font-size: clamp(55px, 6.15vw, 92px); font-weight: 700; line-height: .96; letter-spacing: -.043em; }
 .hero h1 em { font-style: normal; color: var(--gold); }
 .hero-copy > p:not(.eyebrow) { max-width: 425px; margin-top: 25px; color: #e0e6ed; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -168,7 +168,7 @@ footer .brand { color: white; }
   .service-grid, .credentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .site { --header-height: 65px; }
   .menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 4px; }
   .site-nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 28px 20px; background: #fcfbf7; border-bottom: 1px solid var(--line); box-shadow: 0 14px 19px #0c172514; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; }
