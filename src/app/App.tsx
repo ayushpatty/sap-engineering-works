@@ -363,7 +363,7 @@ function Certifications() {
 
         <div className="credentials-grid">
           {CERTIFICATIONS.map((item) => (
-            <div key={item.title} className="p-7 border border-[#0d1a2e]/10 bg-white shadow-sm flex flex-col">
+            <article key={item.title} className="p-7 border border-[#0d1a2e]/10 bg-white shadow-sm flex flex-col">
               <div className="w-12 h-12 flex items-center justify-center rounded-md mb-5" style={{ background: "rgba(196,154,40,0.14)" }}>
                 <Award className="w-5 h-5 text-[#c49a28]" />
               </div>
@@ -383,7 +383,7 @@ function Certifications() {
                 >
                   <Download className="w-4 h-4" /> View Certificate
               </a>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -422,7 +422,7 @@ function Testimonials() {
 
         <div className="grid md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((item) => (
-            <div key={item.name} className="p-7 border border-[#0d1a2e]/10 bg-[#f9f9f6]">
+            <div key={item.name} className="client-quote p-7 border border-[#0d1a2e]/10 bg-[#f9f9f6]">
               <div className="flex items-center gap-1 mb-4">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={`${item.name}-${index}`} className="w-4 h-4 fill-[#c49a28] text-[#c49a28]" />
@@ -554,7 +554,7 @@ function Contact() {
             </div>
 
             {/* Map */}
-            <div className="mt-10 h-52 overflow-hidden rounded-sm">
+            <div className="mt-10 h-52 overflow-hidden rounded-3xl">
               <iframe
                 title="SAP Engineering Works"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.879140925306!2d78.5551497!3d17.3695477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb98cf6723cc6d%3A0x4614f46f28a5db6c!2sSai%20Sundaram%20Dham%2C%20Road%20No.%203%2C%20Alkapuri%20Colony%2C%20RK%20Puram%2C%20Snehapuri%20Colony%2C%20Kothapet%2C%20Hyderabad%2C%20Telangana%20500102!5e0!3m2!1sen!2sin!4v1784489902216!5m2!1sen!2sin"
