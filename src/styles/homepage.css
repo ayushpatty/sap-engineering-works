@@ -217,22 +217,50 @@ footer .brand { color: white; }
 .photo-tile:hover img, .photo-tile:focus-visible img { transform: scale(1.045); }
 .photo-tile span { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 14px; color: white; font-weight: 600; }
 .photo-tile svg { flex: 0 0 18px; height: 18px; }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .operations-showcase .photo-tile { view-timeline-name: --operation-photo; }
+@media (prefers-reduced-motion: no-preference) {
+  .operations-showcase .photo-tile.is-revealed {
+    animation: operations-photo-entry 850ms cubic-bezier(.22, .7, .3, 1) var(--reveal-delay, 0ms) backwards;
+  }
 
-    .operations-showcase .photo-tile img {
-      inset-block: -7%;
-      height: 114%;
-      animation: operations-parallax linear both;
-      animation-timeline: --operation-photo;
+  .operations-showcase .photo-tile:focus-visible { clip-path: none !important; }
+
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .operations-showcase .photo-tile.is-revealed:not(:first-child) {
+      --photo-entry-rise: 0px;
+      animation: operations-photo-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
     }
 
-    @keyframes operations-parallax {
-      from { translate: 0 5%; }
-      to { translate: 0 -5%; }
+    @media (min-width: 900px) {
+      .operations-showcase .photo-tile { view-timeline-name: --operation-photo; }
+
+      .operations-showcase .photo-tile img {
+        inset-block: -17%;
+        height: 134%;
+        animation: operations-parallax linear both;
+        animation-timeline: --operation-photo;
+      }
     }
   }
+}
+
+@keyframes operations-photo-entry {
+  from {
+    opacity: .32;
+    translate: 0 var(--photo-entry-rise, 42px);
+    clip-path: inset(0 0 32% 0 round var(--card-radius));
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 round var(--card-radius));
+  }
+}
+
+@keyframes operations-parallax {
+  from { translate: 0 11%; }
+  to { translate: 0 -11%; }
 }
 
 .photo-grid-compact { margin-top: 0; }
@@ -316,7 +344,7 @@ footer .brand { color: white; }
   .stats { padding-block: 0 8px; }
   .about-grid, .downloads { grid-template-columns: 1fr; }
   .products-section .shell, .gallery-section .shell, .contact-section .shell { padding-inline: 0; }
-  .product-card, .service-card, .photo-tile { border-radius: 19px; }
+  .product-card, .service-card, .photo-tile { --card-radius: 19px; }
   .product-grid, .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .operations-showcase > .photo-grid { grid-template-columns: minmax(0, 1fr); }
   .operations-showcase .photo-tile:nth-child(3n + 1) { aspect-ratio: 4 / 3; }
