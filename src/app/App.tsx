@@ -316,11 +316,13 @@ function PhotoGallery({ photos, label, compact = false }: { photos: Photo[]; lab
 
 function Gallery() {
   return (
-    <section id="gallery" className="section gallery-section">
-      <div className="shell">
-        <Eyebrow label="Gallery" />
-        <h2 data-reveal>Inside our operations</h2>
-        <p className="section-lead">A closer look at installation, manufacturing and quality checks.</p>
+    <section id="gallery" className="section gallery-section" aria-labelledby="gallery-heading">
+      <div className="shell operations-showcase">
+        <div className="operations-intro">
+          <Eyebrow label="Gallery" />
+          <h2 id="gallery-heading" data-reveal>Inside our operations</h2>
+          <p className="section-lead">A closer look at installation, manufacturing and quality checks.</p>
+        </div>
         <PhotoGallery photos={GALLERY} label="Operations gallery" />
       </div>
     </section>
