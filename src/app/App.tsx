@@ -727,6 +727,13 @@ function FloatingWhatsApp() {
 /* ─── App ───────────────────────────────────────────────────────────── */
 export default function App() {
   useEffect(() => {
+    if (window.location.hash !== "#gallery" || window.scrollY > 0) return;
+
+    // The gallery anchor is added when React mounts and can miss the browser's initial jump.
+    document.getElementById("gallery")?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       const siblingCounts = new Map<HTMLElement, number>();
