@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import {
-  Menu, X, Phone, MessageCircle, ArrowRight, MapPin, Mail,
-  CheckCircle, Settings, Wrench, Flame, Shuffle, ChevronRight,
-  Award, BadgeCheck, Star, Download
+  Menu, X, Phone, MessageCircle, MapPin, Mail,
+  CheckCircle, Settings, Wrench, Flame, Shuffle, ChevronLeft, ChevronRight,
+  Award, BadgeCheck, Star, Download, Expand, ArrowUpRight, FileText
 } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import "../styles/homepage.css";
 
 const PHONE = "8919923633";
 const WA_NUM = "918919923633";
@@ -12,348 +14,109 @@ const FORM_ENDPOINT = "https://formspree.io/f/mrpeprkj";
 const ADDRESS = "Road No. 3, Alkapuri Colony, Kothapet, Hyderabad, Telangana – 500035";
 const NAV = ["About", "Services", "Products", "Gallery", "Certifications", "Testimonials", "Contact"];
 
-/* ─── Logo ─────────────────────────────────────────────────────────── */
-function SapLogo({ dark = false }: { dark?: boolean }) {
-  const textColor = dark ? "#ffffff" : "#0d1a2e";
+function SapLogo() {
   return (
-    <div className="flex items-center">
-      <img
-        src="/logo.png"
-        alt="SAP Engineering Works"
-        className="h-14 w-auto"
-      />
-      <span
-        className="ml-3 font-black whitespace-nowrap"
-        style={{ color: textColor, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", fontSize: "1.4rem", lineHeight: 1 }}
-      >
-        SAP ENGINEERING WORKS
-      </span>
-    </div>
-  );
-}
-
-function SectionDivider({ color = "#fff" }: { color?: string }) {
-  return (
-    <div className="overflow-hidden" style={{ lineHeight: 0 }}>
-      <svg className="w-full h-10 block" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M0,0 C300,120 900,0 1200,80 L1200,120 L0,120 Z" fill={color} />
-      </svg>
-    </div>
+    <a className="brand" href="#hero" aria-label="SAP Engineering Works home">
+      <img src="/logo.png" alt="" width="46" height="46" />
+      <span>SAP <small>Engineering Works</small></span>
+    </a>
   );
 }
 
 function Eyebrow({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-3 mb-4">
-      <div className="h-px w-8 bg-[#c49a28]" />
-      <span className="text-[#c49a28] text-xs tracking-[0.3em] uppercase font-medium" style={{ fontFamily: "'DM Mono', monospace" }}>
-        {label}
-      </span>
-    </div>
-  );
+  return <p className="eyebrow">{label}</p>;
 }
 
-/* ─── Header ────────────────────────────────────────────────────────── */
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", fn);
-    return () => window.removeEventListener("scroll", fn);
-  }, []);
-
-  const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-  };
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 bg-[#fdfdf8] transition-shadow duration-300 ${scrolled ? "shadow-md" : "shadow-sm"}`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
-          <SapLogo dark={false} />
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {NAV.map((n) => (
-              <button
-                key={n}
-                onClick={() => scrollTo(n)}
-                className="text-[#0d1a2e] hover:text-[#c49a28] text-sm font-semibold tracking-widest uppercase transition-colors"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em" }}
-              >
-                {n}
-              </button>
-            ))}
-            <button
-              onClick={() => scrollTo("Contact")}
-              className="flex items-center gap-2 px-5 py-2.5 text-sm font-bold tracking-wide uppercase text-white transition-all hover:opacity-90"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#0d1a2e", letterSpacing: "0.08em" }}
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" />
-              Get Quote
-            </button>
-          </nav>
-
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setMenuOpen(true)}
-            className="md:hidden text-[#0d1a2e] hover:text-[#c49a28] transition-colors p-1"
-            aria-label="Open menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile overlay */}
-      <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 md:hidden ${menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
-        onClick={() => setMenuOpen(false)}
-        style={{ background: "rgba(13,26,46,0.55)", backdropFilter: "blur(3px)" }}
-      />
-
-      {/* Mobile drawer */}
-      <div
-        className={`fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] flex flex-col md:hidden transition-transform duration-300`}
-        style={{
-          background: "#0d1a2e",
-          transform: menuOpen ? "translateX(0)" : "translateX(100%)",
-          borderLeft: "1px solid rgba(196,154,40,0.25)",
-        }}
-      >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-          <SapLogo dark />
-          <button onClick={() => setMenuOpen(false)} className="text-white/70 hover:text-white transition-colors">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-        <div className="flex flex-col flex-1 px-5 py-6 gap-0.5">
-          {NAV.map((n) => (
-            <button
-              key={n}
-              onClick={() => scrollTo(n)}
-              className="text-left text-white/80 hover:text-[#c49a28] py-3 text-base font-bold tracking-widest uppercase flex items-center gap-2 group transition-colors border-b border-white/5"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em" }}
-            >
-              <ChevronRight className="w-4 h-4 text-[#c49a28] opacity-0 group-hover:opacity-100 transition-opacity" />
-              {n}
-            </button>
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
+      <div className="shell header-row">
+        <SapLogo />
+        <button ref={menuButton} className="menu-toggle" type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <nav id="site-nav" className="site-nav" aria-label="Main navigation" data-open={menuOpen}>
+          {NAV.slice(0, -1).map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>
           ))}
-        </div>
-        <div className="px-5 py-5 flex flex-col gap-3 border-t border-white/10">
-          <a
-            href={`tel:${PHONE}`}
-            className="flex items-center justify-center gap-2 py-3 font-bold tracking-widest text-sm uppercase text-white"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#1c3057" }}
-          >
-            <Phone className="w-4 h-4" /> Call Now
-          </a>
-          <a
-            href={`https://wa.me/${WA_NUM}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-3 font-bold tracking-widest text-sm uppercase text-[#0d1a2e]"
-            style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#25D366" }}
-          >
-            <MessageCircle className="w-4 h-4" /> WhatsApp
-          </a>
-        </div>
+          <a className="action action-dark" href="#contact" onClick={() => setMenuOpen(false)}>Request a quote</a>
+        </nav>
       </div>
-    </>
+    </header>
   );
 }
 
-/* ─── Hero ──────────────────────────────────────────────────────────── */
 function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden pt-16 md:pt-20" style={{ background: "#0d1a2e" }}>
-      <div className="absolute inset-0">
-        <img
-          src="/hero.png"
-          alt="Industrial engineering facility"
-          className="w-full h-full object-cover opacity-10"
-        />
-        <div
-          className="absolute inset-0"
-          style={{ background: "linear-gradient(to right, rgba(13,26,46,0.96) 0%, rgba(13,26,46,0.78) 48%, rgba(13,26,46,0.12) 58%, rgba(13,26,46,0.02) 100%)" }}
-        />
-      </div>
-      <div className="absolute top-0 left-0 w-1 h-full" style={{ background: "linear-gradient(to bottom, #c49a28, transparent)" }} />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)]">
-        <div className="max-w-3xl">
-          <Eyebrow label="Industrial Engineering Solutions" />
-
-          <h1
-            className="font-black text-white leading-[0.95] uppercase mb-6"
-            style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: "clamp(3rem, 8vw, 6rem)",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            Engineering<br />Excellence<br />Built For{" "}
-            <span style={{ color: "#c49a28" }}>Modern<br />Industries</span>
-          </h1>
-
-          <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-xl mb-10" style={{ fontFamily: "'Barlow', sans-serif" }}>
-            SAP Engineering Works manufactures Industrial Pipe Fittings, Flanges, Steel Fabrication, Pipe Spooling, IBR & Non-IBR Components and Custom Engineering Solutions — delivered with precision across India.
-          </p>
-
-          <div className="flex flex-wrap gap-4 mb-14">
-            <button
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold tracking-wide uppercase transition-all hover:brightness-110"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#c49a28", color: "#0d1a2e", letterSpacing: "0.1em" }}
-            >
-              Get Free Quote <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href={`https://wa.me/${WA_NUM}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold tracking-wide uppercase transition-all"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "transparent", color: "#fff", border: "1.5px solid rgba(255,255,255,0.3)", letterSpacing: "0.1em" }}
-            >
-              <MessageCircle className="w-4 h-4 text-[#25D366]" /> WhatsApp
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 border border-white/10">
-            {[
-              "IBR & Non-IBR",
-              "Pan India Supply",
-              "Quality Manufacturing",
-              "Custom Engineering Solutions",
-            ].map((label) => (
-              <div
-                key={label}
-                className="py-4 px-4 text-center flex flex-col items-center justify-center gap-2"
-                style={{ background: "rgba(13,26,46,0.8)" }}
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#c49a28]" />
-                <span className="text-white/80 text-xs font-semibold tracking-wide leading-tight" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                  {label}
-                </span>
-              </div>
-            ))}
+    <section id="hero" className="hero" aria-labelledby="hero-heading">
+      <img className="hero-image" src="/product/product-1.webp" alt=""
+        fetchPriority="high" width="1440" height="1029" />
+      <div className="shell hero-inner">
+        <div className="hero-copy">
+          <Eyebrow label="Industrial manufacturing · Hyderabad" />
+          <h1 id="hero-heading">Industrial pipe<br className="hero-break" /> fittings &amp;<br className="hero-break" /> <em>fabrication.</em></h1>
+          <p>Flanges, IBR and non-IBR pipe fittings, steel fabrication and pipe spools. Manufactured in Hyderabad and supplied across India.</p>
+          <div className="hero-actions">
+            <a className="action action-gold" href="#products">Explore products <ArrowUpRight aria-hidden="true" /></a>
+            <a className="action action-glass" href="#contact">Request a quote</a>
           </div>
         </div>
+        <a className="hero-photo-link" href="#products">Industrial flanges <ArrowUpRight aria-hidden="true" /></a>
       </div>
     </section>
   );
 }
 
-/* ─── About ─────────────────────────────────────────────────────────── */
 function About() {
   return (
-    <section id="about" className="py-20 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Image side */}
-          <div className="relative">
-            <div className="overflow-hidden rounded-sm" style={{ background: "#1c3057" }}>
-              <img
-                src="/about.png"
-                alt="SAP Engineering Works production floor"
-                className="w-full h-full object-cover aspect-[5/4]"
-              />
-            </div>
-            <div
-              className="absolute bottom-0 left-0 px-6 py-4"
-              style={{ background: "#c49a28" }}
-            >
-              <div className="text-[#0d1a2e] font-black text-4xl leading-none" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>3+</div>
-              <div className="text-[#0d1a2e] text-[10px] font-bold tracking-[0.2em] uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>Years of Precision</div>
-            </div>
-          </div>
-
-          {/* Text side */}
-          <div>
-            <Eyebrow label="About Us" />
-            <h2
-              className="text-[#0d1a2e] font-black leading-tight mb-5"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-            >
-              Precision Engineering You Can Build On
-            </h2>
-            <p className="text-[#5a6476] leading-relaxed mb-4" style={{ fontFamily: "'Barlow', sans-serif" }}>
-              SAP Engineering Works is a trusted manufacturer of industrial pipe fittings, flanges and steel fabrication solutions. Built on a foundation of quality, precision and durability, we deliver components that perform reliably in the most demanding industrial environments.
-            </p>
-            <p className="text-[#5a6476] leading-relaxed mb-8" style={{ fontFamily: "'Barlow', sans-serif" }}>
-              With deep industrial expertise and a commitment to on-time delivery, we serve projects across India and support fully custom engineering requirements — from single components to complete fabricated assemblies.
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                "Quality-first manufacturing",
-                "On-time project delivery",
-                "Custom engineering support",
-                "Pan-India supply network",
-              ].map((pt) => (
-                <div key={pt} className="flex items-center gap-2.5">
-                  <CheckCircle className="w-4 h-4 text-[#c49a28] flex-shrink-0" />
-                  <span className="text-[#0d1a2e] text-sm font-medium" style={{ fontFamily: "'Barlow', sans-serif" }}>{pt}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+    <section id="about" className="section section-paper">
+      <div className="shell about-grid" data-reveal>
+        <div>
+          <Eyebrow label="About SAP Engineering Works" />
+          <h2>From individual fittings to complete assemblies</h2>
+          <p className="section-lead">We manufacture pipe fittings and flanges and build custom steel fabrications for industrial projects across India.</p>
+          <ul className="about-list">
+            {["IBR and non-IBR components", "Custom engineering support", "Pan-India supply"].map((item) => (
+              <li key={item}><CheckCircle aria-hidden="true" />{item}</li>
+            ))}
+          </ul>
         </div>
+        <figure className="about-photo">
+          <img src="/gallery/gallery-6.jpeg" alt="Team checking flange dimensions" loading="lazy" />
+          <figcaption>Dimensional inspection</figcaption>
+        </figure>
       </div>
     </section>
   );
 }
 
-/* ─── Stats ─────────────────────────────────────────────────────────── */
-function Stats() {
-  const stats = [
-  { value: 54, suffix: "+", label: "Clients Served" },
-  { value: 5, suffix: "+", label: "Industries Served" },
-  { value: 1000, suffix: "+", label: "Products Delivered" },
-  { value: 3, suffix: "+", label: "Years of Expertise" },
+const STATS = [
+  ["54+", "Clients served"],
+  ["5+", "Industries served"],
+  ["1,000+", "Products delivered"],
+  ["3+", "Years of expertise"],
 ];
 
-  const [counts, setCounts] = useState<number[]>(stats.map(() => 0));
-
-  useEffect(() => {
-    const duration = 1400;
-    const startTime = performance.now();
-
-    const step = (currentTime: number) => {
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      setCounts(stats.map((s) => Math.round(s.value * progress)));
-
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    };
-
-    requestAnimationFrame(step);
-  }, []);
-
+function Stats() {
   return (
-    <section style={{ background: "#0d1a2e" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-white/10">
-          {stats.map((s, index) => (
-            <div key={s.label} className="py-12 px-8 text-center">
-              <div
-                className="text-5xl font-black text-[#c49a28] leading-none mb-2"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              >
-                {counts[index].toLocaleString()}
-                {s.suffix}
-              </div>
-              <div className="text-white/70 text-xs tracking-widest uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>{s.label}</div>
-            </div>
-          ))}
+    <dl className="stats shell" aria-label="SAP Engineering Works in numbers">
+      {STATS.map(([value, label]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
         </div>
-      </div>
-    </section>
+      ))}
+    </dl>
   );
 }
 
@@ -383,42 +146,17 @@ const SERVICES = [
 
 function Services() {
   return (
-    <section id="services" className="py-20 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Eyebrow label="Our Services" />
-        <h2
-          className="text-[#0d1a2e] font-black leading-tight mb-4 max-w-xl"
-          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-        >
-          Engineering Capabilities That Deliver
-        </h2>
-        <p className="text-[#5a6476] max-w-xl mb-12" style={{ fontFamily: "'Barlow', sans-serif" }}>
-          End-to-end fabrication and fitting solutions engineered to meet the highest industrial standards.
-        </p>
-
-        <div className="grid sm:grid-cols-2 gap-6">
-          {SERVICES.map((svc) => (
-            <div
-              key={svc.title}
-              className="p-8 border border-[#0d1a2e]/8 hover:border-[#c49a28]/40 hover:shadow-lg transition-all duration-300"
-              style={{ background: "#fff" }}
-            >
-              <div
-                className="w-12 h-12 flex items-center justify-center mb-6 rounded-md"
-                style={{ background: "#0d1a2e" }}
-              >
-                {svc.icon}
-              </div>
-              <h3
-                className="text-[#0d1a2e] font-black text-xl mb-3"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
-              >
-                {svc.title}
-              </h3>
-              <p className="text-[#5a6476] text-sm leading-relaxed" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                {svc.desc}
-              </p>
-            </div>
+    <section id="services" className="section section-paper">
+      <div className="shell" data-reveal>
+        <Eyebrow label="Our services" />
+        <h2>Engineering capabilities</h2>
+        <div className="service-grid">
+          {SERVICES.map((service) => (
+            <article className="service-card" key={service.title}>
+              <div className="service-icon">{service.icon}</div>
+              <h3>{service.title}</h3>
+              <p>{service.desc}</p>
+            </article>
           ))}
         </div>
       </div>
@@ -431,134 +169,83 @@ const PRODUCTS = [
   {
     name: "Industrial Flanges",
     desc: "Slip-on, weld-neck, blind and socket-weld flanges in carbon and stainless steel, machined to precise tolerances for leak-free connections.",
-    img: "/product/product-1.png",
-    imgLeft: true,
+    img: "/product/product-1.webp",
+    category: "Flanges",
   },
   {
     name: "Pipe Elbows",
     desc: "45 and 90 degree elbows in seamless and welded construction, available in short and long radius for smooth directional flow.",
-    img: "/product/product-2.png",
-    imgLeft: false,
+    img: "/product/product-2.webp",
+    category: "Buttweld",
   },
   {
     name: "Reducers",
     desc: "Concentric and eccentric reducers engineered for reliable transitions between pipe diameters under demanding conditions.",
-    img: "/product/product-3.png",
-    imgLeft: true,
+    img: "/product/product-3.webp",
+    category: "Buttweld",
   },
   {
     name: "Tees & Cross Fittings",
     desc: "Equal and reducing tees in carbon and alloy steel. Used in distribution headers, process piping, and fire suppression networks.",
-    img: "/product/product-4.png",
-    imgLeft: false,
+    img: "/product/product-4.webp",
+    category: "Buttweld",
   },
   {
     name: "Socketweld Fittings",
     desc: "Durable socketweld fittings designed for compact, leak-resistant piping systems in small-bore and high-pressure applications.",
-    img: "/product/product-5.png",
-    imgLeft: true,
+    img: "/product/product-5.webp",
+    category: "Socketweld",
   },
 ];
 
+const PRODUCT_FILTERS = ["All products", "Flanges", "Buttweld", "Socketweld"];
+const DOWNLOADS = [
+  { title: "Product catalogue", description: "Specifications, dimensions, materials and standards", href: "/product-catalogue.pdf" },
+  { title: "Company profile", description: "Registration and capabilities for procurement teams", href: "/company-profile.pdf" },
+];
+
 function Products() {
+  const [filter, setFilter] = useState(PRODUCT_FILTERS[0]);
+  const products = filter === PRODUCT_FILTERS[0] ? PRODUCTS : PRODUCTS.filter((product) => product.category === filter);
+
   return (
-    <section id="products" className="py-20 md:py-24" style={{ background: "#f5f5f0" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Eyebrow label="Our Products" />
-        <h2
-          className="text-[#0d1a2e] font-black leading-tight mb-3"
-          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-        >
-          Industrial Buttweld & Socketweld Fittings
-        </h2>
-        <p className="text-[#5a6476] mb-14" style={{ fontFamily: "'Barlow', sans-serif" }}>
-          Manufactured to precise tolerances and supplied across India.
-        </p>
-
-        {/* Product Catalogue Download */}
-        <div className="mb-12 grid md:grid-cols-2 gap-4">
-          <div className="p-6 md:p-8 border border-[#c49a28]/40 bg-white rounded-md" style={{ background: "rgba(196, 154, 40, 0.06)" }}>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-            <div>
-              <h3 className="text-[#0d1a2e] font-black text-lg mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-                Complete Product Catalogue
-              </h3>
-              <p className="text-[#5a6476] text-sm" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                Download our comprehensive product specifications, dimensions, materials & standards (PDF)
-              </p>
-            </div>
-            <a
-              href="/product-catalogue.pdf"
-              download
-              className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wide uppercase w-fit transition-all hover:brightness-110 flex-shrink-0"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#0d1a2e", color: "#fff", letterSpacing: "0.1em" }}
-            >
-              <Download className="w-4 h-4" /> Download PDF
-            </a>
-          </div>
-          </div>
-          {/* Add /company-profile.pdf to public/ when the profile is ready. */}
-          <div className="p-6 md:p-8 border border-[#c49a28]/40 bg-white rounded-md" style={{ background: "rgba(196, 154, 40, 0.06)" }}>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-              <div>
-                <h3 className="text-[#0d1a2e] font-black text-lg mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
-                  Company Profile PDF
-                </h3>
-                <p className="text-[#5a6476] text-sm" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                  Registration, capabilities and company information for tender and procurement teams.
-                </p>
-              </div>
-              <a
-                href="/company-profile.pdf"
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wide uppercase w-fit transition-all hover:brightness-110 flex-shrink-0"
-                style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#0d1a2e", color: "#fff", letterSpacing: "0.1em" }}
-              >
-                <Download className="w-4 h-4" /> Download PDF
-              </a>
-            </div>
-          </div>
+    <section id="products" className="section products-section">
+      <div className="shell" data-reveal>
+        <Eyebrow label="Product range" />
+        <h2>Flanges and industrial fittings</h2>
+        <p className="section-lead">Explore our flange, buttweld and socketweld ranges.</p>
+        <div className="filters" role="group" aria-label="Filter products">
+          {PRODUCT_FILTERS.map((category) => (
+            <button key={category} type="button" aria-pressed={filter === category} onClick={() => setFilter(category)}>
+              {category}
+            </button>
+          ))}
         </div>
-
-        <div className="flex flex-col gap-0 border border-[#0d1a2e]/10">
-          {PRODUCTS.map((p, i) => (
-            <div
-              key={p.name}
-              className="grid md:grid-cols-2 border-b border-[#0d1a2e]/10 last:border-b-0"
-              style={{ background: i % 2 === 0 ? "#fff" : "#f9f9f6" }}
-            >
-              <div
-                className={`overflow-hidden ${!p.imgLeft ? "md:order-2" : ""}`}
-                style={{ background: "#1c3057", minHeight: "300px" }}
-              >
-                <img
-                  src={p.img}
-                  alt={p.name}
-                  className="w-full h-full object-cover"
-                  style={{ minHeight: "300px" }}
-                />
+        <p className="sr-only" role="status">{products.length} products shown</p>
+        <div className="product-grid">
+          {products.map((product) => (
+            <article className="product-card" key={product.name}>
+              <div className={`product-image${product.category === "Socketweld" ? " product-diagram" : ""}`}>
+                <img src={product.img} alt={product.name} loading="lazy" />
               </div>
-              <div className={`p-10 md:p-14 flex flex-col justify-center ${!p.imgLeft ? "md:order-1" : ""}`}>
-                <h3
-                  className="text-[#0d1a2e] font-black mb-4"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(1.5rem, 3vw, 2rem)" }}
-                >
-                  {p.name}
-                </h3>
-                <p className="text-[#5a6476] leading-relaxed mb-8 max-w-sm" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                  {p.desc}
-                </p>
-                <a
-                  href={`https://wa.me/${WA_NUM}?text=Hi, I need a quote for ${encodeURIComponent(p.name)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wide uppercase w-fit transition-all hover:bg-[#1c3057]"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#0d1a2e", color: "#fff", letterSpacing: "0.1em" }}
-                >
-                  Request Quote <ArrowRight className="w-4 h-4" />
+              <div className="product-copy">
+                <h3>{product.name}</h3>
+                <p>{product.desc}</p>
+                <a href={`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Hi, I need a quote for ${product.name}.`)}`}
+                  target="_blank" rel="noopener noreferrer" aria-label={`Request quote for ${product.name} on WhatsApp`}>
+                  Request quote <ArrowUpRight aria-hidden="true" />
                 </a>
               </div>
-            </div>
+            </article>
+          ))}
+        </div>
+        <div className="downloads">
+          {DOWNLOADS.map((file) => (
+            <a key={file.href} href={file.href} download>
+              <FileText aria-hidden="true" />
+              <span><strong>{file.title}</strong><small>{file.description}</small></span>
+              <Download aria-hidden="true" />
+            </a>
           ))}
         </div>
       </div>
@@ -576,55 +263,66 @@ const GALLERY = [
   { url: "/gallery/gallery-6.jpeg", alt: "Dimension inspection" },
 ];
 
-function Gallery() {
-  const [lightbox, setLightbox] = useState<string | null>(null);
-  return (
-    <section id="gallery" className="py-20 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Eyebrow label="Our Gallery" />
-        <h2
-          className="text-[#0d1a2e] font-black leading-tight mb-3"
-          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-        >
-          Inside Our Operations
-        </h2>
-        <p className="text-[#5a6476] mb-10" style={{ fontFamily: "'Barlow', sans-serif" }}>
-          Factory, products and projects from across our engineering work.
-        </p>
+type Photo = { url: string; alt: string };
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {GALLERY.map((img) => (
-            <div
-              key={img.url}
-              className="relative overflow-hidden cursor-pointer group aspect-[4/3]"
-              style={{ background: "#1c3057" }}
-              onClick={() => setLightbox(img.url)}
-            >
-              <img
-                src={img.url}
-                alt={img.alt}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4"
-                style={{ background: "linear-gradient(to top, rgba(13,26,46,0.85), transparent)" }}>
-                <span className="text-white text-sm font-medium" style={{ fontFamily: "'Barlow', sans-serif" }}>{img.alt}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(13,26,46,0.95)" }}
-          onClick={() => setLightbox(null)}
-        >
-          <button className="absolute top-5 right-5 text-white/60 hover:text-white" onClick={() => setLightbox(null)}>
-            <X className="w-8 h-8" />
+function PhotoGallery({ photos, label, compact = false }: { photos: Photo[]; label: string; compact?: boolean }) {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const active = activeIndex === null ? null : photos[activeIndex];
+  const step = (direction: number) => {
+    setActiveIndex((index) => index === null ? null : (index + direction + photos.length) % photos.length);
+  };
+
+  return (
+    <Dialog.Root open={active !== null} onOpenChange={(open) => { if (!open) setActiveIndex(null); }}>
+      <div className={`photo-grid${compact ? " photo-grid-compact" : ""}`}>
+        {photos.map((photo, index) => (
+          <button key={photo.url} type="button" className="photo-tile" aria-haspopup="dialog"
+            onClick={(event) => {
+              lastTrigger.current = event.currentTarget;
+              setActiveIndex(index);
+            }}>
+            <img src={photo.url} alt="" loading="lazy" />
+            <span>{photo.alt}<Expand aria-hidden="true" /></span>
           </button>
-          <img src={lightbox} alt="Gallery" className="max-w-full max-h-[85vh] object-contain" />
-        </div>
-      )}
+        ))}
+      </div>
+      <Dialog.Portal>
+        <Dialog.Overlay className="photo-overlay" />
+        <Dialog.Content className="photo-dialog" aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            lastTrigger.current?.focus();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              step(event.key === "ArrowLeft" ? -1 : 1);
+            }
+          }}>
+          <Dialog.Title className="sr-only">{label}</Dialog.Title>
+          <Dialog.Close className="photo-close" aria-label="Close photo"><X /></Dialog.Close>
+          {active && <img src={active.url} alt={active.alt} className="photo-full" />}
+          <div className="photo-controls">
+            <button type="button" aria-label="Previous photo" onClick={() => step(-1)}><ChevronLeft /></button>
+            <p role="status">{active?.alt} <span>· {(activeIndex ?? 0) + 1} / {photos.length}</span></p>
+            <button type="button" aria-label="Next photo" onClick={() => step(1)}><ChevronRight /></button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+function Gallery() {
+  return (
+    <section id="gallery" className="section gallery-section">
+      <div className="shell" data-reveal>
+        <Eyebrow label="Gallery" />
+        <h2>Inside our operations</h2>
+        <p className="section-lead">A closer look at installation, manufacturing and quality checks.</p>
+        <PhotoGallery photos={GALLERY} label="Operations gallery" />
+      </div>
     </section>
   );
 }
@@ -655,20 +353,15 @@ const CERTIFICATIONS = [
 
 function Certifications() {
   return (
-    <section id="certifications" className="py-20 md:py-24" style={{ background: "#f5f5f0" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="section credentials-section">
+      <div className="shell" data-reveal>
         <Eyebrow label="Certifications" />
-        <h2
-          className="text-[#0d1a2e] font-black leading-tight mb-3"
-          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-        >
-          Trusted Credentials and Quality Standards
-        </h2>
-        <p className="text-[#5a6476] max-w-2xl mb-10" style={{ fontFamily: "'Barlow', sans-serif" }}>
+        <h2>Certifications and quality standards</h2>
+        <p className="section-lead mb-10">
           Our manufacturing practices are built around controlled quality, reliable documentation and consistent delivery performance.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="credentials-grid">
           {CERTIFICATIONS.map((item) => (
             <div key={item.title} className="p-7 border border-[#0d1a2e]/10 bg-white shadow-sm flex flex-col">
               <div className="w-12 h-12 flex items-center justify-center rounded-md mb-5" style={{ background: "rgba(196,154,40,0.14)" }}>
@@ -680,17 +373,16 @@ function Certifications() {
               <p className="text-[#5a6476] text-sm leading-relaxed mb-6" style={{ fontFamily: "'Barlow', sans-serif" }}>
                 {item.detail}
               </p>
-              {item.file ? (
-                <a
+              <a
                   href={item.file}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`View certificate for ${item.title}`}
                   className="inline-flex items-center gap-2 mt-auto px-4 py-2.5 text-sm font-bold tracking-wide uppercase w-fit transition-all hover:bg-[#1c3057]"
                   style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#0d1a2e", color: "#fff", letterSpacing: "0.08em" }}
                 >
                   <Download className="w-4 h-4" /> View Certificate
-                </a>
-              ) : null}
+              </a>
             </div>
           ))}
         </div>
@@ -719,19 +411,12 @@ const TESTIMONIALS = [
 ];
 
 function Testimonials() {
-  const [lightbox, setLightbox] = useState<string | null>(null);
-
   return (
-    <section id="testimonials" className="py-20 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="testimonials" className="section section-paper">
+      <div className="shell" data-reveal>
         <Eyebrow label="Testimonials & Reviews" />
-        <h2
-          className="text-[#0d1a2e] font-black leading-tight mb-3"
-          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-        >
-          What Clients Say About Us
-        </h2>
-        <p className="text-[#5a6476] max-w-2xl mb-10" style={{ fontFamily: "'Barlow', sans-serif" }}>
+        <h2>What clients say about us</h2>
+        <p className="section-lead mb-10">
           Feedback from customers who rely on our engineering support, fabrication quality and delivery commitment.
         </p>
 
@@ -769,47 +454,11 @@ function Testimonials() {
                 Supporting messages from clients who have worked with our team.
               </p>
             </div>
-            <span className="hidden sm:block text-[#5a6476] text-xs tracking-widest uppercase" style={{ fontFamily: "'DM Mono', monospace" }}>
-              Click to zoom
-            </span>
+            <span className="sr-only">Open a message to enlarge it.</span>
           </div>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {TESTIMONIALS_GALLERY.map((img) => (
-              <button
-                key={img.url}
-                type="button"
-                className="relative overflow-hidden cursor-pointer group aspect-square text-left"
-                style={{ background: "#1c3057" }}
-                onClick={() => setLightbox(img.url)}
-              >
-                <img
-                  src={img.url}
-                  alt={img.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/gallery/gallery-1.jpeg";
-                  }}
-                />
-                <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center" style={{ background: "rgba(13,26,46,0.6)" }}>
-                  <span className="text-white text-sm font-medium" style={{ fontFamily: "'Barlow', sans-serif" }}>View message</span>
-                </span>
-              </button>
-            ))}
-          </div>
+          <PhotoGallery photos={TESTIMONIALS_GALLERY} label="Client feedback gallery" compact />
         </div>
       </div>
-      {lightbox && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(13,26,46,0.95)" }}
-          onClick={() => setLightbox(null)}
-        >
-          <button className="absolute top-5 right-5 text-white/60 hover:text-white transition-colors" onClick={() => setLightbox(null)}>
-            <X className="w-8 h-8" />
-          </button>
-          <img src={lightbox} alt="Testimonial" className="max-w-full max-h-[85vh] object-contain" />
-        </div>
-      )}
     </section>
   );
 }
@@ -823,50 +472,39 @@ const TESTIMONIALS_GALLERY = [
 /* ─── Contact ───────────────────────────────────────────────────────── */
 function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-    const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const msg = `Hi, I am ${form.name} (${form.phone} / ${form.email}). ${form.message}`;
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
 
-    // WhatsApp first, so the browser doesn't block the popup
-    window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
-
-    // Also email the enquiry to info@sapengineeringworks.in via Formspree
+    setStatus("sending");
     try {
-      await fetch(FORM_ENDPOINT, {
+      const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          email: form.email,
-          message: form.message,
-          _subject: `Website enquiry from ${form.name}`,
-        }),
+        body: JSON.stringify({ ...form, _subject: `Website enquiry from ${form.name}` }),
       });
+      if (!response.ok) throw new Error("Quote request failed");
+      setForm({ name: "", phone: "", email: "", message: "" });
+      setStatus("sent");
     } catch {
-      // WhatsApp has already opened, so the visitor still reaches you
+      setStatus("error");
     }
-
-    setSent(true);
-    setTimeout(() => setSent(false), 4000);
-    setForm({ name: "", phone: "", email: "", message: "" });
   };
 
+  const whatsappMessage = form.message.trim()
+    ? `Hi${form.name.trim() ? `, I am ${form.name.trim()}` : ""}. ${form.message}`
+    : "Hi, I'd like to request a quote.";
+
   return (
-    <section id="contact" className="py-14 md:py-20" style={{ background: "#0d1a2e" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="section contact-section">
+      <div className="shell" data-reveal>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left – info */}
           <div>
-            <h2
-              className="text-white font-black leading-tight mb-5"
-              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: "clamp(2rem, 4vw, 2.8rem)" }}
-            >
-              {"Let's Build Your Next Project"}
-            </h2>
-            <p className="text-white/70 leading-relaxed mb-10 max-w-sm" style={{ fontFamily: "'Barlow', sans-serif" }}>
+            <h2>Let’s build your next project</h2>
+            <p className="section-lead mb-10">
               Reach out for quotes, custom engineering requirements or technical enquiries. Our team responds fast.
             </p>
 
@@ -932,12 +570,12 @@ function Contact() {
 
           {/* Right – form */}
           <div>
-            <div className="p-8 md:p-10" style={{ background: "#fff" }}>
+            <div className="quote-panel p-6 md:p-10">
               <h3 className="text-[#0d1a2e] font-black text-2xl mb-2" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>
                 Request a Free Quote
               </h3>
               <p className="text-[#5a6476] text-sm mb-7" style={{ fontFamily: "'Barlow', sans-serif" }}>
-                Fill in the details and {"we'll"} get back to you.
+                Send your requirements by email or continue in WhatsApp.
               </p>
 
               <form onSubmit={submit} className="flex flex-col gap-4">
@@ -945,6 +583,10 @@ function Contact() {
                   <input
                     type="text"
                     placeholder="Full name"
+                    aria-label="Full name"
+                    name="name"
+                    autoComplete="name"
+                    disabled={status === "sending"}
                     required
                     value={form.name}
                     onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
@@ -954,6 +596,10 @@ function Contact() {
                   <input
                     type="tel"
                     placeholder="Phone number"
+                    aria-label="Phone number"
+                    name="phone"
+                    autoComplete="tel"
+                    disabled={status === "sending"}
                     required
                     value={form.phone}
                     onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
@@ -964,6 +610,10 @@ function Contact() {
                 <input
                   type="email"
                   placeholder="Email"
+                    aria-label="Email address"
+                    name="email"
+                    autoComplete="email"
+                    disabled={status === "sending"}
                   required
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
@@ -973,19 +623,26 @@ function Contact() {
                 <textarea
                   rows={4}
                   placeholder="Tell us about your requirement..."
+                    aria-label="Project requirements"
+                    name="message"
+                    disabled={status === "sending"}
                   required
                   value={form.message}
                   onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
                   className="w-full border border-[#0d1a2e]/15 px-4 py-3 text-[#0d1a2e] placeholder-[#5a6476]/50 focus:outline-none focus:border-[#c49a28] transition-colors resize-none text-sm"
                   style={{ fontFamily: "'Barlow', sans-serif", background: "#f9f9f7" }}
                 />
-                <button
-                  type="submit"
-                  className="flex items-center justify-center gap-2 py-4 font-bold tracking-wide uppercase text-sm transition-all hover:brightness-110"
-                  style={{ fontFamily: "'Barlow Condensed', sans-serif", background: "#c49a28", color: "#0d1a2e", letterSpacing: "0.1em" }}
-                >
-                  {sent ? <><CheckCircle className="w-4 h-4" /> Sent!</> : <>Get Free Quote <ArrowRight className="w-4 h-4" /></>}
+                <button className="action action-gold quote-submit" type="submit" disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Send quote request"}
                 </button>
+                <a className="quote-whatsapp" href={`https://wa.me/${WA_NUM}?text=${encodeURIComponent(whatsappMessage)}`}
+                  target="_blank" rel="noopener noreferrer">
+                  <MessageCircle aria-hidden="true" /> Continue in WhatsApp
+                </a>
+                <p className="quote-status" role="status">
+                  {status === "sent" && "Your quote request was sent."}
+                  {status === "error" && "Your request couldn’t be sent. Try again or continue in WhatsApp."}
+                </p>
               </form>
             </div>
           </div>
@@ -1002,7 +659,7 @@ function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
           <div>
-            <SapLogo dark />
+            <SapLogo />
             <p className="text-white/70 text-sm leading-relaxed mt-5 max-w-xs" style={{ fontFamily: "'Barlow', sans-serif" }}>
               Manufacturers of industrial pipe fittings, flanges, steel fabrication and custom engineering solutions. Engineered with precision, delivered across India.
             </p>
@@ -1016,14 +673,14 @@ function Footer() {
             <h4 className="text-white font-black uppercase text-xs tracking-widest mb-5" style={{ fontFamily: "'Barlow Condensed', sans-serif" }}>Quick Links</h4>
             <div className="flex flex-col gap-2.5">
               {NAV.map((n) => (
-                <button
+                <a
                   key={n}
-                  onClick={() => document.getElementById(n.toLowerCase())?.scrollIntoView({ behavior: "smooth" })}
+                  href={`#${n.toLowerCase()}`}
                   className="text-white/70 hover:text-[#c49a28] text-sm text-left transition-colors"
                   style={{ fontFamily: "'Barlow', sans-serif" }}
                 >
                   {n}
-                </button>
+                </a>
               ))}
             </div>
           </div>
@@ -1038,7 +695,7 @@ function Footer() {
         </div>
         <div className="border-t border-white/5 pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="text-white/70 text-xs" style={{ fontFamily: "'DM Mono', monospace" }}>
-            © 2024 SAP Engineering Works. All rights reserved.
+            © {new Date().getFullYear()} SAP Engineering Works. All rights reserved.
           </span>
           <span className="text-white/70 text-xs" style={{ fontFamily: "'DM Mono', monospace" }}>
             Industrial Engineering Solutions
@@ -1067,14 +724,27 @@ function FloatingWhatsApp() {
 
 /* ─── App ───────────────────────────────────────────────────────────── */
 export default function App() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    });
+    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen" style={{ fontFamily: "'Barlow', sans-serif" }}>
+    <div className="site">
+      <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
-        <SectionDivider color="#ffffff" />
-        <About />
         <Stats />
+        <About />
         <Services />
         <Products />
         <Gallery />
