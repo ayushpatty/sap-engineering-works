@@ -225,7 +225,19 @@ footer .brand { color: white; }
 .quote-whatsapp svg { width: 18px; color: #227043; }
 .quote-status { min-height: 1.35em; font-size: 15px; text-align: center; color: var(--ink); }
 
-.is-revealed { animation: arrive 420ms ease-out both; }
+[data-reveal].is-revealed {
+  animation: scroll-reveal 680ms cubic-bezier(.2, .65, .3, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+[data-reveal].is-revealed:focus-within {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+@keyframes scroll-reveal {
+  from { opacity: .18; translate: 0 22px; }
+  to { opacity: 1; translate: 0 0; }
+}
 @keyframes arrive {
   from { opacity: .72; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
